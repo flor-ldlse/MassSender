@@ -1,4 +1,3 @@
-# pip install telethon
 
 import os
 import re
@@ -19,7 +18,6 @@ def validate_phone(phone: str) -> bool:
     if not re.match(r"^\+\d{11,15}$", phone):
         return False
     
-    # Дополнительная проверка для РФ
     if phone.startswith('+7'):
         if not re.match(r"^\+7\d{10}$", phone):
             print("⚠️ Российский номер должен быть в формате +79991234567 (11 цифр)")
@@ -29,15 +27,13 @@ def validate_phone(phone: str) -> bool:
 
 async def login(api_id: int, api_hash: str, phone: str, session_name: str):
     """Логин с обработкой ошибок для РУ номеров"""
-    
-    # Проверка формата телефона
+
     if not validate_phone(phone):
         print("⚠️ Неверный формат номера!")
         print("Для России: +79991234567")
         print("Для других стран: +380XXXXXXXXX и т.д.")
         return
 
-    # Проверка API ID / HASH
     if not isinstance(api_id, int) or api_id <= 0:
         print("❌ api_id должен быть положительным числом")
         return
@@ -94,7 +90,6 @@ async def login(api_id: int, api_hash: str, phone: str, session_name: str):
                 print("   3. Номер не заблокирован?")
                 return
             
-            # Ввод кода
             max_attempts = 5
             attempt = 0
             
@@ -146,8 +141,7 @@ async def login(api_id: int, api_hash: str, phone: str, session_name: str):
         
         else:
             print("✅ Вы уже авторизованы по сессии!\n")
-        
-        # Проверка статуса
+            
         if await client.is_user_authorized():
             me = await client.get_me()
             print(f"👤 Аккаунт: {me.first_name}")
@@ -190,3 +184,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
