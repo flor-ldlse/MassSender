@@ -1,4 +1,3 @@
-# pip install telethon
 import os
 import re
 import asyncio
@@ -19,12 +18,10 @@ def validate_phone(phone: str) -> bool:
 
 
 async def login(api_id: int, api_hash: str, phone: str, session_name: str):
-    # Проверка формата телефона
     if not validate_phone(phone):
         print("⚠️ Неверный формат номера! Используй международный формат, например +79991234567")
         return
 
-    # Проверка API ID / HASH
     if not isinstance(api_id, int) or not api_hash or len(api_hash) < 10:
         print("⚠️ Проверь api_id и api_hash — возможно, они неправильные.")
         return
@@ -94,7 +91,6 @@ def main():
     phone = input("Введите номер телефона (в международном формате, например +79990000000): ").strip()
     session_name = input("Имя файла сессии (например mysession): ").strip() or "session"
 
-    # Проверка на конфликт session
     if os.path.exists(f"{session_name}.session"):
         print(f"⚠️ Файл {session_name}.session уже существует.")
         ans = input("Удалить старую сессию перед входом? (y/n): ").strip().lower()
@@ -106,3 +102,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
